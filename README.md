@@ -4,7 +4,7 @@
 
 A fork of [2048](https://github.com/gabrielecirulli/2048) with a Chinese/English interface and three spawn difficulties.
 
-Play it here：https://hry08.github.io/smart-2048
+**Play it here**：https://hry08.github.io/smart-2048
 
 ## Run locally
 

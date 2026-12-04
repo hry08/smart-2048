@@ -4,7 +4,7 @@
 
 基于 [2048](https://github.com/gabrielecirulli/2048) 的中英双语版本，新增简单、普通、困难三档难度。
 
-在这里游玩：https://hry08.github.io/smart-2048
+**游戏链接**：https://hry08.github.io/smart-2048
 
 ## 本地运行
 
