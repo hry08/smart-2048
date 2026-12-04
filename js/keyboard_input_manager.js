@@ -73,6 +73,7 @@ KeyboardInputManager.prototype.listen = function () {
   this.bindButtonPress(".restart-button", this.restart);
   this.bindButtonPress(".keep-playing-button", this.keepPlaying);
   this.bindLanguageToggle();
+  this.bindDifficultyButtons();
 
   // Respond to swipe events
   var touchStartClientX, touchStartClientY;
@@ -155,4 +156,18 @@ KeyboardInputManager.prototype.bindLanguageToggle = function () {
     event.preventDefault();
     self.emit("toggleLanguage");
   });
+};
+
+KeyboardInputManager.prototype.bindDifficultyButtons = function () {
+  var self = this;
+  var buttons = document.querySelectorAll(".difficulty-button");
+  var i;
+
+  for (i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function (event) {
+      event.preventDefault();
+      self.emit("difficulty",
+        event.currentTarget.getAttribute("data-difficulty"));
+    });
+  }
 };

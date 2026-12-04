@@ -653,6 +653,50 @@ hr {
   margin-top: 12px;
 }
 
+.difficulty-switch {
+  float: left;
+}
+
+.settings-label {
+  display: inline-block;
+  margin-right: 6px;
+  line-height: 30px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgb(63.3210633947%, 55.769517623%, 48.7573679779%);
+}
+
+.difficulty-button {
+  display: inline-block;
+  background: rgb(55.9966317815%, 47.7444965716%, 40.081799591%);
+  border-radius: 3px;
+  padding: 0 20px;
+  text-decoration: none;
+  color: #f9f6f2;
+  height: 40px;
+  line-height: 42px;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 12px;
+  margin-right: 4px;
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: rgb(81.3333333333%, 76.4705882353%, 71.8431372549%);
+}
+.difficulty-button:hover {
+  background: rgb(85.3199329983%, 81.4957138634%, 77.8565375899%);
+}
+.difficulty-button.active {
+  background: #edc22e;
+}
+.difficulty-button.active:hover {
+  background: rgb(92.1482249287%, 73.3912067029%, 8.8321672281%);
+}
+
 .language-toggle {
   display: inline-block;
   background: rgb(55.9966317815%, 47.7444965716%, 40.081799591%);
@@ -671,6 +715,13 @@ hr {
   font-size: 13px;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+.difficulty-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgb(60.81799591%, 52.751112715%, 45.2604354625%);
 }
 
 button:focus {
@@ -727,11 +778,27 @@ button:focus {
   .settings {
     margin-top: 8px;
   }
+  .settings-label {
+    line-height: 26px;
+    font-size: 11px;
+    margin-right: 4px;
+  }
+  .difficulty-button {
+    height: 26px;
+    line-height: 26px;
+    padding: 0 7px;
+    margin-right: 3px;
+    font-size: 11px;
+  }
   .language-toggle {
     height: 28px;
     line-height: 28px;
     padding: 0 10px;
     font-size: 12px;
+  }
+  .difficulty-hint {
+    font-size: 12px;
+    margin-top: 6px;
   }
   .game-container {
     margin-top: 17px;

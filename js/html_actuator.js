@@ -5,6 +5,7 @@ function HTMLActuator(i18n) {
   this.bestContainer    = document.querySelector(".best-container");
   this.bestValue        = document.querySelector(".best-value");
   this.messageContainer = document.querySelector(".game-message");
+  this.difficultyButtons = document.querySelectorAll(".difficulty-button");
   this.i18n             = i18n;
 
   this.score = 0;
@@ -26,6 +27,7 @@ HTMLActuator.prototype.actuate = function (grid, metadata) {
 
     self.updateScore(metadata.score);
     self.updateBestScore(metadata.bestScore);
+    self.updateDifficulty(metadata.difficulty);
 
     if (metadata.terminated) {
       if (metadata.over) {
@@ -128,6 +130,21 @@ HTMLActuator.prototype.updateScore = function (score) {
 
 HTMLActuator.prototype.updateBestScore = function (bestScore) {
   this.bestValue.textContent = bestScore;
+};
+
+HTMLActuator.prototype.updateDifficulty = function (difficulty) {
+  for (var i = 0; i < this.difficultyButtons.length; i++) {
+    var button = this.difficultyButtons[i];
+    var active = button.getAttribute("data-difficulty") === difficulty;
+
+    if (active) {
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+    } else {
+      button.classList.remove("active");
+      button.setAttribute("aria-pressed", "false");
+    }
+  }
 };
 
 HTMLActuator.prototype.message = function (won) {

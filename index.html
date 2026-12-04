@@ -39,8 +39,15 @@
     </div>
 
     <div class="settings">
+      <div class="difficulty-switch" role="group" data-i18n-aria-label="difficulty">
+        <span class="settings-label" data-i18n="difficulty">难度</span>
+        <button type="button" class="difficulty-button" data-difficulty="easy" data-i18n="easy" aria-pressed="false">简单</button>
+        <button type="button" class="difficulty-button" data-difficulty="normal" data-i18n="normal" aria-pressed="false">普通</button>
+        <button type="button" class="difficulty-button" data-difficulty="hard" data-i18n="hard" aria-pressed="false">困难</button>
+      </div>
       <button type="button" class="language-toggle" data-i18n="languageToggle" data-i18n-aria-label="languageToggleAria">English</button>
     </div>
+    <p class="difficulty-hint" data-i18n="difficultyHint">简单会帮你，困难会挡你；普通为原版随机。切换难度会开新局。</p>
 
     <div class="game-container">
       <div class="game-message">

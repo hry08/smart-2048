@@ -482,6 +482,46 @@ hr {
   margin-top: 12px;
 }
 
+.difficulty-switch {
+  float: left;
+}
+
+.settings-label {
+  display: inline-block;
+  margin-right: 6px;
+  line-height: 30px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: darken($game-container-background, 12%);
+}
+
+.difficulty-button {
+  @include button;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 12px;
+  margin-right: 4px;
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: mix($game-container-background, $tile-color, 60%);
+
+  &:hover {
+    background: lighten(mix($game-container-background, $tile-color, 60%), 5%);
+  }
+
+  &.active {
+    background: $tile-gold-color;
+  }
+
+  &.active:hover {
+    background: darken($tile-gold-color, 5%);
+  }
+}
+
 .language-toggle {
   @include button;
   float: right;
@@ -493,6 +533,13 @@ hr {
   font-size: 13px;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+.difficulty-hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: darken($game-container-background, 15%);
 }
 
 button:focus {
@@ -564,11 +611,30 @@ button:focus {
     margin-top: 8px;
   }
 
+  .settings-label {
+    line-height: 26px;
+    font-size: 11px;
+    margin-right: 4px;
+  }
+
+  .difficulty-button {
+    height: 26px;
+    line-height: 26px;
+    padding: 0 7px;
+    margin-right: 3px;
+    font-size: 11px;
+  }
+
   .language-toggle {
     height: 28px;
     line-height: 28px;
     padding: 0 10px;
     font-size: 12px;
+  }
+
+  .difficulty-hint {
+    font-size: 12px;
+    margin-top: 6px;
   }
 
   // Render the game field at the right width
