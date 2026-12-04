@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <title>Smart 2048</title>
-  <meta name="description" content="2048 的中英双语版本，支持简单、普通、困难三档难度。">
+  <meta name="description" content="A bilingual 2048 with Easy, Normal and Hard spawn modes.">
 
   <link href="style/main.css" rel="stylesheet" type="text/css">
   <link rel="shortcut icon" href="favicon.ico">
@@ -23,38 +23,38 @@
       <h1 class="title"><span class="title-smart">Smart</span>2048</h1>
       <div class="scores-container">
         <div class="score-container">
-          <span class="score-label" data-i18n="score">分数</span>
+          <span class="score-label" data-i18n="score">Score</span>
           <span class="score-value">0</span>
         </div>
         <div class="best-container">
-          <span class="best-label" data-i18n="best">最高分</span>
+          <span class="best-label" data-i18n="best">Best</span>
           <span class="best-value">0</span>
         </div>
       </div>
     </div>
 
     <div class="above-game">
-      <p class="game-intro" data-i18n-html="intro">合并数字，拼出 <strong class="important">2048</strong>。</p>
-      <a class="restart-button" data-i18n="newGame">新游戏</a>
+      <p class="game-intro" data-i18n-html="intro">Join the numbers and get to the <strong class="important">2048 tile.</strong></p>
+      <a class="restart-button" data-i18n="newGame">New Game</a>
     </div>
 
     <div class="settings">
       <div class="difficulty-switch" role="group" data-i18n-aria-label="difficulty">
-        <span class="settings-label" data-i18n="difficulty">难度</span>
-        <button type="button" class="difficulty-button" data-difficulty="easy" data-i18n="easy" aria-pressed="false">简单</button>
-        <button type="button" class="difficulty-button" data-difficulty="normal" data-i18n="normal" aria-pressed="false">普通</button>
-        <button type="button" class="difficulty-button" data-difficulty="hard" data-i18n="hard" aria-pressed="false">困难</button>
+        <span class="settings-label" data-i18n="difficulty">Difficulty</span>
+        <button type="button" class="difficulty-button" data-difficulty="easy" data-i18n="easy" aria-pressed="false">Easy</button>
+        <button type="button" class="difficulty-button" data-difficulty="normal" data-i18n="normal" aria-pressed="false">Normal</button>
+        <button type="button" class="difficulty-button" data-difficulty="hard" data-i18n="hard" aria-pressed="false">Hard</button>
       </div>
-      <button type="button" class="language-toggle" data-i18n="languageToggle" data-i18n-aria-label="languageToggleAria">English</button>
+      <button type="button" class="language-toggle" data-i18n="languageToggle" data-i18n-aria-label="languageToggleAria">中文</button>
     </div>
-    <p class="difficulty-hint" data-i18n="difficultyHint">简单会帮你，困难会挡你；普通为原版随机。切换难度会开新局。</p>
+    <p class="difficulty-hint" data-i18n="difficultyHint">Easy helps, Hard gets in your way, Normal is the original random spawn. Switching difficulty starts a new game.</p>
 
     <div class="game-container">
       <div class="game-message">
         <p></p>
         <div class="lower">
-          <a class="keep-playing-button" data-i18n="keepGoing">继续游戏</a>
-          <a class="retry-button" data-i18n="tryAgain">再试一次</a>
+          <a class="keep-playing-button" data-i18n="keepGoing">Keep going</a>
+          <a class="retry-button" data-i18n="tryAgain">Try again</a>
         </div>
       </div>
 
@@ -91,11 +91,11 @@
     </div>
 
     <p class="game-explanation" data-i18n-html="howToPlay">
-      <strong class="important">玩法：</strong>用方向键或滑动移动方块。两个相同数字相撞时会合并。
+      <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>
     </p>
     <hr>
     <p class="about" data-i18n-html="about">
-      Smart 2048 基于 <a href="https://github.com/gabrielecirulli/2048" target="_blank">Gabriele Cirulli 的 2048</a>，遵循 <a href="LICENSE.txt">MIT 协议</a>。
+      Smart 2048 is a fork of <a href="https://github.com/gabrielecirulli/2048" target="_blank">2048</a> by Gabriele Cirulli, released under the <a href="LICENSE.txt">MIT license</a>.
     </p>
   </div>
 
