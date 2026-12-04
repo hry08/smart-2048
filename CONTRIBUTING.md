@@ -1,4 +1,6 @@
 # Contributing
+English | [简体中文](CONTRIBUTING_zh.md)
+
 Changes and improvements are more than welcome! Feel free to fork and open a pull request.
 
 Please follow the house rules to have a bigger chance of your contribution being merged.
@@ -6,14 +8,12 @@ Please follow the house rules to have a bigger chance of your contribution being
 ## House rules
 
 ### How to make changes
- - To make changes, create a new branch based on `master` (do not create one from `gh-pages` unless strictly necessary) and make them there, then create a Pull Request to master.  
- `gh-pages` is different from master in that it contains sharing features, analytics and other things that have no direct bearing with the game. `master` is the "pure" version of the game.
  - If you want to modify the CSS, please edit the SCSS files present in `style/`: `main.scss` and others. Don't edit the `main.css`, because it's supposed to be generated.
  - Install the dev dependencies with `npm install`, then run `npm run build:css` to regenerate `style/main.css`.
  - For a watch loop, run `npx sass --watch style/main.scss:style/main.css`.
- - Run `npm test` before submitting.
+ - Run `npm verify` before submitting.
  - `Rakefile` contains some tasks that help during development. Feel free to add useful tasks if needed.
- - Please use 2-space indentation when editing the JavaScript. A `.jshintrc` file is present, which will help your code to follow the guidelines if you install and run `jshint`.
+ - Please use 2-space indentation when editing the JavaScript. A `.jshintrc` file is present, which will help your code to follow the guidelines if you install and run `jshint` (included in `npm verify`).
  - Please test your modification thoroughly before submitting your Pull Request.
 
 ### Changes that might not be accepted
