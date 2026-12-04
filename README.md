@@ -1,38 +1,48 @@
-# 2048
-A small clone of [1024](https://play.google.com/store/apps/details?id=com.veewo.a1024), based on [Saming's 2048](http://saming.fr/p/2048/) (also a clone). 2048 was indirectly inspired by [Threes](https://asherv.com/threes/).
+# Smart 2048
 
-Made just for fun. [Play it here!](http://gabrielecirulli.github.io/2048/)
+[简体中文](README.zh-CN.md)
 
-The official app can also be found on the [Play Store](https://play.google.com/store/apps/details?id=com.gabrielecirulli.app2048) and [App Store!](https://itunes.apple.com/us/app/2048-by-gabriele-cirulli/id868076805)
+A fork of [2048](https://github.com/gabrielecirulli/2048) with a Chinese/English interface and three spawn difficulties.
 
-### Contributions
+## Play
 
-[Anna Harren](https://github.com/iirelu/) and [sigod](https://github.com/sigod) are maintainers for this repository.
+Serve the folder with any static server, then open the page:
 
-Other notable contributors:
+    python -m http.server 8000
+    # http://localhost:8000
 
- - [TimPetricola](https://github.com/TimPetricola) added best score storage
- - [chrisprice](https://github.com/chrisprice) added custom code for swipe handling on mobile
- - [marcingajda](https://github.com/marcingajda) made swipes work on Windows Phone
- - [mgarciaisaia](https://github.com/mgarciaisaia) added support for Android 2.3
+Opening `index.html` directly works in most browsers, but a local server is recommended so localStorage behaves consistently.
 
-Many thanks to [rayhaanj](https://github.com/rayhaanj), [Mechazawa](https://github.com/Mechazawa), [grant](https://github.com/grant), [remram44](https://github.com/remram44) and [ghoullier](https://github.com/ghoullier) for the many other good contributions.
+## Features
 
-### Screenshot
+- Easy, Normal and Hard modes. Normal is the original random spawn.
+- Easy and Hard look at the board before choosing where a 2 or 4 appears.
+- Chinese and English UI, remembered in localStorage.
+- Best score kept separately for each difficulty.
+- Original keyboard, WASD/Vim and swipe controls.
 
-<p align="center">
-  <img src="https://cloud.githubusercontent.com/assets/1175750/8614312/280e5dc2-26f1-11e5-9f1f-5891c3ca8b26.png" alt="Screenshot"/>
-</p>
+## Difficulty
 
-That screenshot is fake, by the way. I never reached 2048 :smile:
+Normal spawns a 2 with 90% probability and a 4 otherwise, in a uniformly random empty cell. This is the original behavior.
 
-## Contributing
-Changes and improvements are more than welcome! Feel free to fork and open a pull request. Please make your changes in a specific branch and request to pull into `master`! If you can, please make sure the game fully works before sending the PR, as that will help speed up the process.
+Easy and Hard try every empty cell with both 2 and 4, score the resulting board, then pick the best or worst placement. The score considers immediate merges, how close neighboring tiles are, clustering, free space, and the number of moves left. Only 2 and 4 are ever spawned. The two starting tiles always use the normal random spawn.
 
-You can find the same information in the [contributing guide.](https://github.com/gabrielecirulli/2048/blob/master/CONTRIBUTING.md)
+Changing difficulty starts a new game. Best scores are stored per difficulty, and the old single high score is read as the Normal high score.
+
+## Development
+
+Node.js 20 or newer is required for the tests and the CSS build.
+
+    npm install
+    npm test
+    npm run build:css
+
+The game itself has no runtime dependencies. `style/main.css` is generated from `style/main.scss`; edit the SCSS and rebuild rather than editing the CSS by hand.
+
+## Credits
+
+Smart 2048 is a fork of [2048](https://github.com/gabrielecirulli/2048) by [Gabriele Cirulli](https://github.com/gabrielecirulli), released under the [MIT license](LICENSE.txt). The original game and its contributors deserve the credit for the design and core rules.
 
 ## License
-2048 is licensed under the [MIT license.](https://github.com/gabrielecirulli/2048/blob/master/LICENSE.txt)
 
-## Donations
-I made this in my spare time, and it's hosted on GitHub (which means I don't have any hosting costs), but if you enjoyed the game and feel like buying me coffee, you can donate at my BTC address: `1Ec6onfsQmoP9kkL3zkpB6c5sA4PVcXU2i`. Thank you very much!
+MIT. See [LICENSE.txt](LICENSE.txt).
