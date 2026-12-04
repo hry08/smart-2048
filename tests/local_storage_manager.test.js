@@ -63,3 +63,65 @@ test("persists a valid language and ignores invalid values", function () {
 
   assert.strictEqual(storage.getLanguage(), "en");
 });
+
+test("defaults to normal difficulty and persists valid values", function () {
+  resetStorage();
+  var storage = new LocalStorageManager();
+
+  assert.strictEqual(storage.getDifficulty(), "normal");
+
+  storage.setDifficulty("easy");
+  assert.strictEqual(storage.getDifficulty(), "easy");
+
+  storage.setDifficulty("hard");
+  assert.strictEqual(storage.getDifficulty(), "hard");
+
+  storage.setDifficulty("impossible");
+  assert.strictEqual(storage.getDifficulty(), "hard");
+});
+
+test("falls back to normal for an unknown stored difficulty", function () {
+  resetStorage();
+  fakeLocalStorage.setItem("difficulty", "bogus");
+
+  var storage = new LocalStorageManager();
+
+  assert.strictEqual(storage.getDifficulty(), "normal");
+});
+
+test("keeps a separate best score for each difficulty", function () {
+  resetStorage();
+  var storage = new LocalStorageManager();
+
+  assert.strictEqual(storage.getBestScore("easy"), 0);
+  assert.strictEqual(storage.getBestScore("normal"), 0);
+  assert.strictEqual(storage.getBestScore("hard"), 0);
+
+  storage.setBestScore("easy", 300);
+  storage.setBestScore("hard", 120);
+
+  assert.strictEqual(storage.getBestScore("easy"), 300);
+  assert.strictEqual(storage.getBestScore("normal"), 0);
+  assert.strictEqual(storage.getBestScore("hard"), 120);
+});
+
+test("reads the legacy best score only for normal difficulty", function () {
+  resetStorage();
+  fakeLocalStorage.setItem("bestScore", "500");
+
+  var storage = new LocalStorageManager();
+
+  assert.strictEqual(storage.getBestScore("normal"), 500);
+  assert.strictEqual(storage.getBestScore("easy"), 0);
+  assert.strictEqual(storage.getBestScore("hard"), 0);
+});
+
+test("prefers the per-difficulty best score over the legacy key", function () {
+  resetStorage();
+  fakeLocalStorage.setItem("bestScore", "500");
+
+  var storage = new LocalStorageManager();
+  storage.setBestScore("normal", 800);
+
+  assert.strictEqual(storage.getBestScore("normal"), 800);
+});

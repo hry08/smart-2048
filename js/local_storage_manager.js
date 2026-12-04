@@ -64,13 +64,41 @@ LocalStorageManager.prototype.setLanguage = function (language) {
   }
 };
 
-// Best score getters/setters
-LocalStorageManager.prototype.getBestScore = function () {
-  return this.storage.getItem(this.bestScoreKey) || 0;
+// Difficulty getters/setters
+LocalStorageManager.prototype.getDifficulty = function () {
+  var difficulty = this.storage.getItem(this.difficultyKey);
+
+  if (difficulty === "easy" || difficulty === "normal" || difficulty === "hard") {
+    return difficulty;
+  }
+
+  return "normal";
 };
 
-LocalStorageManager.prototype.setBestScore = function (score) {
-  this.storage.setItem(this.bestScoreKey, score);
+LocalStorageManager.prototype.setDifficulty = function (difficulty) {
+  if (difficulty === "easy" || difficulty === "normal" ||
+      difficulty === "hard") {
+    this.storage.setItem(this.difficultyKey, difficulty);
+  }
+};
+
+// Best score getters/setters
+LocalStorageManager.prototype.getBestScore = function (difficulty) {
+  difficulty = difficulty || "normal";
+
+  var bestScore = this.storage.getItem(this.bestScoreKey + ":" + difficulty);
+  if (bestScore === null || bestScore === undefined) {
+    if (difficulty === "normal") {
+      bestScore = this.storage.getItem(this.bestScoreKey);
+    }
+  }
+
+  return parseInt(bestScore, 10) || 0;
+};
+
+LocalStorageManager.prototype.setBestScore = function (difficulty, score) {
+  difficulty = difficulty || "normal";
+  this.storage.setItem(this.bestScoreKey + ":" + difficulty, score);
 };
 
 // Game state getters/setters and clearing

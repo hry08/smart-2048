@@ -115,3 +115,25 @@ Grid.prototype.serialize = function () {
     cells: cellState
   };
 };
+
+// Return the board as a row-major matrix of tile values (0 for empty).
+Grid.prototype.toBoard = function () {
+  var board = [];
+
+  for (var y = 0; y < this.size; y++) {
+    var row = [];
+
+    for (var x = 0; x < this.size; x++) {
+      var tile = this.cells[x][y];
+      row.push(tile ? tile.value : 0);
+    }
+
+    board.push(row);
+  }
+
+  return board;
+};
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = Grid;
+}

@@ -2,8 +2,13 @@ function GameManager(size, InputManager, Actuator, storageManager, i18n) {
   this.size           = size; // Size of the grid
   this.storageManager = storageManager;
   this.i18n           = i18n;
+  this.difficulty     = storageManager.getDifficulty();
   this.inputManager   = new InputManager;
   this.actuator       = new Actuator(i18n);
+
+  if (!SpawnStrategy.isValidDifficulty(this.difficulty)) {
+    this.difficulty = "normal";
+  }
 
   this.startTiles     = 2;
 
@@ -11,6 +16,7 @@ function GameManager(size, InputManager, Actuator, storageManager, i18n) {
   this.inputManager.on("restart", this.restart.bind(this));
   this.inputManager.on("keepPlaying", this.keepPlaying.bind(this));
   this.inputManager.on("toggleLanguage", this.toggleLanguage.bind(this));
+  this.inputManager.on("difficulty", this.setDifficulty.bind(this));
 
   this.setup();
 }
@@ -40,6 +46,18 @@ GameManager.prototype.toggleLanguage = function () {
   }
 };
 
+// Switch difficulty. The current board is tied to a difficulty, so start over.
+GameManager.prototype.setDifficulty = function (difficulty) {
+  if (!SpawnStrategy.isValidDifficulty(difficulty) ||
+      difficulty === this.difficulty) {
+    return;
+  }
+
+  this.storageManager.setDifficulty(difficulty);
+  this.difficulty = difficulty;
+  this.restart();
+};
+
 // Return true if the game is lost, or has won and the user hasn't kept playing
 GameManager.prototype.isGameTerminated = function () {
   return this.over || (this.won && !this.keepPlaying);
@@ -57,6 +75,11 @@ GameManager.prototype.setup = function () {
     this.over        = previousState.over;
     this.won         = previousState.won;
     this.keepPlaying = previousState.keepPlaying;
+
+    if (SpawnStrategy.isValidDifficulty(previousState.difficulty)) {
+      this.difficulty = previousState.difficulty;
+      this.storageManager.setDifficulty(this.difficulty);
+    }
   } else {
     this.grid        = new Grid(this.size);
     this.score       = 0;
@@ -75,24 +98,24 @@ GameManager.prototype.setup = function () {
 // Set up the initial tiles to start the game with
 GameManager.prototype.addStartTiles = function () {
   for (var i = 0; i < this.startTiles; i++) {
-    this.addRandomTile();
+    this.addRandomTile("normal");
   }
 };
 
-// Adds a tile in a random position
-GameManager.prototype.addRandomTile = function () {
-  if (this.grid.cellsAvailable()) {
-    var value = Math.random() < 0.9 ? 2 : 4;
-    var tile = new Tile(this.grid.randomAvailableCell(), value);
+// Adds a tile in a random or board-aware position
+GameManager.prototype.addRandomTile = function (difficulty) {
+  var mode = difficulty || this.difficulty;
+  var spawn = SpawnStrategy.choose(this.grid.toBoard(), mode);
 
-    this.grid.insertTile(tile);
+  if (spawn) {
+    this.grid.insertTile(new Tile({ x: spawn.x, y: spawn.y }, spawn.value));
   }
 };
 
 // Sends the updated grid to the actuator
 GameManager.prototype.actuate = function () {
-  if (this.storageManager.getBestScore() < this.score) {
-    this.storageManager.setBestScore(this.score);
+  if (this.storageManager.getBestScore(this.difficulty) < this.score) {
+    this.storageManager.setBestScore(this.difficulty, this.score);
   }
 
   // Clear the state when the game is over (game over only, not win)
@@ -106,7 +129,8 @@ GameManager.prototype.actuate = function () {
     score:      this.score,
     over:       this.over,
     won:        this.won,
-    bestScore:  this.storageManager.getBestScore(),
+    bestScore:  this.storageManager.getBestScore(this.difficulty),
+    difficulty: this.difficulty,
     terminated: this.isGameTerminated()
   });
 
@@ -119,7 +143,8 @@ GameManager.prototype.serialize = function () {
     score:       this.score,
     over:        this.over,
     won:         this.won,
-    keepPlaying: this.keepPlaying
+    keepPlaying: this.keepPlaying,
+    difficulty:  this.difficulty
   };
 };
 
@@ -284,3 +309,7 @@ GameManager.prototype.tileMatchesAvailable = function () {
 GameManager.prototype.positionsEqual = function (first, second) {
   return first.x === second.x && first.y === second.y;
 };
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = GameManager;
+}
