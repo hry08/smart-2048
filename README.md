@@ -15,9 +15,9 @@ Opening `index.html` directly works in most browsers, but a local server is reco
 
 ## Features
 
-- Easy, Normal and Hard modes. Normal is the original random spawn.
+- Easy, Normal and Hard modes. Normal is the default and the original random spawn.
 - Easy and Hard look at the board before choosing where a 2 or 4 appears.
-- Chinese and English UI, remembered in localStorage.
+- Chinese and English UI. The first visit follows the browser language; the toggle is remembered after that.
 - Best score kept separately for each difficulty.
 - Original keyboard, WASD/Vim and swipe controls.
 
