@@ -258,3 +258,17 @@ test("toggles and persists the language", function () {
   assert.strictEqual(game.i18n.language, "zh");
   assert.strictEqual(storage.language, "zh");
 });
+
+test("persists keep-playing after a win", function () {
+  var storage = new StubStorage();
+  var game = makeGame(storage);
+
+  game.won = true;
+  game.actuate();
+  assert.strictEqual(storage.state.keepPlaying, false);
+
+  game.inputManager.trigger("keepPlaying");
+
+  assert.strictEqual(game.keepPlaying, true);
+  assert.strictEqual(storage.state.keepPlaying, true);
+});

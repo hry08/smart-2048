@@ -32,6 +32,7 @@ GameManager.prototype.restart = function () {
 GameManager.prototype.keepPlaying = function () {
   this.keepPlaying = true;
   this.actuator.continueGame(); // Clear the game won/lost message
+  this.storageManager.setGameState(this.serialize());
 };
 
 // Switch the interface language

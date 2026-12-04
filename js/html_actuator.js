@@ -8,7 +8,8 @@ function HTMLActuator(i18n) {
   this.difficultyButtons = document.querySelectorAll(".difficulty-button");
   this.i18n             = i18n;
 
-  this.score = 0;
+  // null means the first render, which should not show a score addition.
+  this.score = null;
 }
 
 HTMLActuator.prototype.actuate = function (grid, metadata) {
@@ -109,7 +110,7 @@ HTMLActuator.prototype.positionClass = function (position) {
 };
 
 HTMLActuator.prototype.updateScore = function (score) {
-  var difference = score - this.score;
+  var difference = this.score === null ? 0 : score - this.score;
   this.score = score;
 
   this.scoreValue.textContent = this.score;
