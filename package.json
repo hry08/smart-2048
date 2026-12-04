@@ -6,9 +6,11 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test",
+    "verify": "jshint -c .jshintrc --exclude-path .gitignore . && node --test",
     "build:css": "sass --no-source-map --silence-deprecation=global-builtin,import,color-functions style/main.scss style/main.css"
   },
   "devDependencies": {
+    "jshint": "^2.13.6",
     "sass": "1.108.2"
   },
   "engines": {
