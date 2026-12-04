@@ -18,8 +18,12 @@ I18n.TRANSLATIONS = {
     difficultyHint: "简单会帮你，困难会挡你；普通为原版随机。切换难度会开新局。",
     languageToggle: "English",
     languageToggleAria: "切换到英文",
-    howToPlay: '<strong class="important">玩法：</strong>用方向键或滑动移动方块。两个相同数字相撞时会合并。',
-    about: 'Smart 2048 基于 <a href="https://github.com/gabrielecirulli/2048" target="_blank">Gabriele Cirulli 的 2048</a>，遵循 <a href="LICENSE.txt">MIT 协议</a>。',
+    howToPlay: '<strong class="important">玩法：</strong>' +
+      '用方向键或滑动移动方块。两个相同数字相撞时会合并。',
+    about: 'Smart 2048 基于 ' +
+      '<a href="https://github.com/gabrielecirulli/2048"' +
+      ' target="_blank">Gabriele Cirulli 的 2048</a>，遵循 ' +
+      '<a href="LICENSE.txt">MIT 协议</a>。',
     gameOver: "游戏结束",
     youWin: "达成 2048！",
     keepGoing: "继续游戏",
@@ -28,7 +32,8 @@ I18n.TRANSLATIONS = {
   en: {
     pageTitle: "Smart 2048",
     description: "A bilingual 2048 with Easy, Normal and Hard spawn modes.",
-    intro: 'Join the numbers and get to the <strong class="important">2048 tile.</strong>',
+    intro: 'Join the numbers and get to the ' +
+      '<strong class="important">2048 tile.</strong>',
     newGame: "New Game",
     score: "Score",
     best: "Best",
@@ -36,11 +41,17 @@ I18n.TRANSLATIONS = {
     easy: "Easy",
     normal: "Normal",
     hard: "Hard",
-    difficultyHint: "Easy helps, Hard gets in your way, Normal is the original random spawn. Switching difficulty starts a new game.",
+    difficultyHint: 'Easy helps, Hard gets in your way, Normal is the ' +
+      'original random spawn. Switching difficulty starts a new game.',
     languageToggle: "中文",
     languageToggleAria: "Switch to Chinese",
-    howToPlay: '<strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>',
-    about: 'Smart 2048 is a fork of <a href="https://github.com/gabrielecirulli/2048" target="_blank">2048</a> by Gabriele Cirulli, released under the <a href="LICENSE.txt">MIT license</a>.',
+    howToPlay: '<strong class="important">How to play:</strong> Use your ' +
+      '<strong>arrow keys</strong> to move the tiles. When two tiles ' +
+      'with the same number touch, they <strong>merge into one!</strong>',
+    about: 'Smart 2048 is a fork of ' +
+      '<a href="https://github.com/gabrielecirulli/2048" target="_blank">' +
+      '2048</a> by Gabriele Cirulli, released under the ' +
+      '<a href="LICENSE.txt">MIT license</a>.',
     gameOver: "Game over",
     youWin: "You win!",
     keepGoing: "Keep going",

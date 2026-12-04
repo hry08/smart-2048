@@ -43,7 +43,8 @@ test("falls back to the key for unknown translations", function () {
   assert.strictEqual(i18n.t("notARealKey"), "notARealKey");
 });
 
-test("setLanguage persists valid languages and ignores invalid ones", function () {
+test("setLanguage persists valid languages " +
+     "and ignores invalid ones", function () {
   var storage = makeStorage("zh");
   var i18n = new I18n(storage);
 

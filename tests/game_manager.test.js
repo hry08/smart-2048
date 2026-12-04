@@ -152,7 +152,8 @@ test("starts a normal game with two valid tiles", function () {
   assert.strictEqual(storage.state.difficulty, "normal");
 });
 
-test("changing difficulty saves the setting and starts a new game", function () {
+test("changing difficulty saves the setting " +
+     "and starts a new game", function () {
   var storage = new StubStorage();
   var game = makeGame(storage);
 

@@ -1,3 +1,5 @@
+/* jshint freeze: false */
+// This polyfill exists to extend Function.prototype on purpose.
 Function.prototype.bind = Function.prototype.bind || function (target) {
   var self = this;
   return function (args) {

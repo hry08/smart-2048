@@ -93,37 +93,9 @@ SpawnStrategy.scorePlacement = function (board, x, y, value) {
   board[y][x] = value;
 
   try {
-    var mergeScore = 0;
-    var smoothness = 0;
-    var row, col, current, right, below;
-
-    for (row = 0; row < size; row++) {
-      for (col = 0; col < size; col++) {
-        current = board[row][col];
-
-        if (col + 1 < size) {
-          right = board[row][col + 1];
-          if (current && right) {
-            if (current === right) {
-              mergeScore += SpawnStrategy.tileRank(current);
-            }
-            smoothness += Math.abs(
-              SpawnStrategy.tileRank(current) - SpawnStrategy.tileRank(right));
-          }
-        }
-
-        if (row + 1 < size) {
-          below = board[row + 1][col];
-          if (current && below) {
-            if (current === below) {
-              mergeScore += SpawnStrategy.tileRank(current);
-            }
-            smoothness += Math.abs(
-              SpawnStrategy.tileRank(current) - SpawnStrategy.tileRank(below));
-          }
-        }
-      }
-    }
+    var pairs = SpawnStrategy.pairStats(board);
+    var mergeScore = pairs.mergeScore;
+    var smoothness = pairs.smoothness;
 
     var neighbors = SpawnStrategy.countNeighbors(board, x, y);
     var distance = SpawnStrategy.nearestSameValueDistance(board, x, y, value);
@@ -153,6 +125,47 @@ SpawnStrategy.scorePlacement = function (board, x, y, value) {
   }
 
   return score;
+};
+
+// Sum matching-pair merge scores and neighbor rank gaps for the whole board.
+SpawnStrategy.pairStats = function (board) {
+  var size = board.length;
+  var mergeScore = 0;
+  var smoothness = 0;
+  var row, col, pair;
+
+  for (row = 0; row < size; row++) {
+    for (col = 0; col < size; col++) {
+      if (col + 1 < size) {
+        pair = SpawnStrategy.pairScore(board[row][col], board[row][col + 1]);
+        mergeScore += pair.merge;
+        smoothness += pair.smoothness;
+      }
+
+      if (row + 1 < size) {
+        pair = SpawnStrategy.pairScore(board[row][col], board[row + 1][col]);
+        mergeScore += pair.merge;
+        smoothness += pair.smoothness;
+      }
+    }
+  }
+
+  return { mergeScore: mergeScore, smoothness: smoothness };
+};
+
+// Score one neighboring pair. Empty cells never count as a pair.
+SpawnStrategy.pairScore = function (first, second) {
+  if (!first || !second) {
+    return { merge: 0, smoothness: 0 };
+  }
+
+  var firstRank = SpawnStrategy.tileRank(first);
+  var secondRank = SpawnStrategy.tileRank(second);
+
+  return {
+    merge: first === second ? firstRank : 0,
+    smoothness: Math.abs(firstRank - secondRank)
+  };
 };
 
 SpawnStrategy.emptyCells = function (board) {
@@ -255,8 +268,7 @@ SpawnStrategy.countEmptyComponents = function (board) {
   var size = board.length;
   var visited = {};
   var components = 0;
-  var directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-  var x, y, i, current, stack, nextX, nextY, key;
+  var x, y, key;
 
   for (y = 0; y < size; y++) {
     for (x = 0; x < size; x++) {
@@ -266,29 +278,38 @@ SpawnStrategy.countEmptyComponents = function (board) {
       }
 
       components++;
-      visited[key] = true;
-      stack = [[x, y]];
-
-      while (stack.length) {
-        current = stack.pop();
-
-        for (i = 0; i < directions.length; i++) {
-          nextX = current[0] + directions[i][0];
-          nextY = current[1] + directions[i][1];
-          key = nextY + "," + nextX;
-
-          if (nextX >= 0 && nextX < size &&
-              nextY >= 0 && nextY < size &&
-              !board[nextY][nextX] && !visited[key]) {
-            visited[key] = true;
-            stack.push([nextX, nextY]);
-          }
-        }
-      }
+      SpawnStrategy.markEmptyComponent(board, visited, x, y);
     }
   }
 
   return components;
+};
+
+// Mark every empty cell 4-connected to (startX, startY) as visited.
+SpawnStrategy.markEmptyComponent = function (board, visited, startX, startY) {
+  var size = board.length;
+  var directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  var stack = [[startX, startY]];
+  var current, i, nextX, nextY, key;
+
+  visited[startY + "," + startX] = true;
+
+  while (stack.length) {
+    current = stack.pop();
+
+    for (i = 0; i < directions.length; i++) {
+      nextX = current[0] + directions[i][0];
+      nextY = current[1] + directions[i][1];
+      key = nextY + "," + nextX;
+
+      if (nextX >= 0 && nextX < size &&
+          nextY >= 0 && nextY < size &&
+          !board[nextY][nextX] && !visited[key]) {
+        visited[key] = true;
+        stack.push([nextX, nextY]);
+      }
+    }
+  }
 };
 
 // Count how many of the four moves would change the board.
