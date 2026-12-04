@@ -68,7 +68,8 @@ LocalStorageManager.prototype.setLanguage = function (language) {
 LocalStorageManager.prototype.getDifficulty = function () {
   var difficulty = this.storage.getItem(this.difficultyKey);
 
-  if (difficulty === "easy" || difficulty === "normal" || difficulty === "hard") {
+  if (difficulty === "easy" || difficulty === "normal" ||
+      difficulty === "hard") {
     return difficulty;
   }
 

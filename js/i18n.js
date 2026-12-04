@@ -87,12 +87,14 @@ I18n.prototype.apply = function () {
 
   var textNodes = document.querySelectorAll("[data-i18n]");
   for (var i = 0; i < textNodes.length; i++) {
-    textNodes[i].textContent = self.t(textNodes[i].getAttribute("data-i18n"));
+    textNodes[i].textContent = self.t(
+      textNodes[i].getAttribute("data-i18n"));
   }
 
   var htmlNodes = document.querySelectorAll("[data-i18n-html]");
   for (var j = 0; j < htmlNodes.length; j++) {
-    htmlNodes[j].innerHTML = self.t(htmlNodes[j].getAttribute("data-i18n-html"));
+    htmlNodes[j].innerHTML = self.t(
+      htmlNodes[j].getAttribute("data-i18n-html"));
   }
 
   var ariaNodes = document.querySelectorAll("[data-i18n-aria-label]");
