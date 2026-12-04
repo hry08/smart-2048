@@ -1,4 +1,10 @@
 // Wait till the browser is ready to render the game (avoids glitches)
 window.requestAnimationFrame(function () {
-  new GameManager(4, KeyboardInputManager, HTMLActuator, LocalStorageManager);
+  var storageManager = new LocalStorageManager();
+  var i18n = new I18n(storageManager);
+
+  i18n.apply();
+
+  new GameManager(4, KeyboardInputManager, HTMLActuator,
+                  storageManager, i18n);
 });

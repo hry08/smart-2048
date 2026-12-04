@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>2048</title>
+  <title>Smart 2048</title>
+  <meta name="description" content="2048 的中英双语版本，支持简单、普通、困难三档难度。">
 
   <link href="style/main.css" rel="stylesheet" type="text/css">
   <link rel="shortcut icon" href="favicon.ico">
@@ -19,24 +20,34 @@
 <body>
   <div class="container">
     <div class="heading">
-      <h1 class="title">2048</h1>
+      <h1 class="title"><span class="title-smart">Smart</span>2048</h1>
       <div class="scores-container">
-        <div class="score-container">0</div>
-        <div class="best-container">0</div>
+        <div class="score-container">
+          <span class="score-label" data-i18n="score">分数</span>
+          <span class="score-value">0</span>
+        </div>
+        <div class="best-container">
+          <span class="best-label" data-i18n="best">最高分</span>
+          <span class="best-value">0</span>
+        </div>
       </div>
     </div>
 
     <div class="above-game">
-      <p class="game-intro">Join the numbers and get to the <strong>2048 tile!</strong></p>
-      <a class="restart-button">New Game</a>
+      <p class="game-intro" data-i18n-html="intro">合并数字，拼出 <strong class="important">2048</strong>。</p>
+      <a class="restart-button" data-i18n="newGame">新游戏</a>
+    </div>
+
+    <div class="settings">
+      <button type="button" class="language-toggle" data-i18n="languageToggle" data-i18n-aria-label="languageToggleAria">English</button>
     </div>
 
     <div class="game-container">
       <div class="game-message">
         <p></p>
         <div class="lower">
-	        <a class="keep-playing-button">Keep going</a>
-          <a class="retry-button">Try again</a>
+          <a class="keep-playing-button" data-i18n="keepGoing">继续游戏</a>
+          <a class="retry-button" data-i18n="tryAgain">再试一次</a>
         </div>
       </div>
 
@@ -72,27 +83,24 @@
       </div>
     </div>
 
-    <p class="game-explanation">
-      <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>
+    <p class="game-explanation" data-i18n-html="howToPlay">
+      <strong class="important">玩法：</strong>用方向键或滑动移动方块。两个相同数字相撞时会合并。
     </p>
     <hr>
-    <p>
-    <strong class="important">Note:</strong> This site is the official version of 2048. You can play it on your phone via <a href="http://git.io/2048">http://git.io/2048.</a> All other apps or sites are derivatives or fakes, and should be used with caution.
-    </p>
-    <hr>
-    <p>
-    Created by <a href="http://gabrielecirulli.com" target="_blank">Gabriele Cirulli.</a> Based on <a href="https://itunes.apple.com/us/app/1024!/id823499224" target="_blank">1024 by Veewo Studio</a> and conceptually similar to <a href="http://asherv.com/threes/" target="_blank">Threes by Asher Vollmer.</a>
+    <p class="about" data-i18n-html="about">
+      Smart 2048 基于 <a href="https://github.com/gabrielecirulli/2048" target="_blank">Gabriele Cirulli 的 2048</a>，遵循 <a href="LICENSE.txt">MIT 协议</a>。
     </p>
   </div>
 
   <script src="js/bind_polyfill.js"></script>
   <script src="js/classlist_polyfill.js"></script>
   <script src="js/animframe_polyfill.js"></script>
-  <script src="js/keyboard_input_manager.js"></script>
-  <script src="js/html_actuator.js"></script>
+  <script src="js/local_storage_manager.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/grid.js"></script>
   <script src="js/tile.js"></script>
-  <script src="js/local_storage_manager.js"></script>
+  <script src="js/keyboard_input_manager.js"></script>
+  <script src="js/html_actuator.js"></script>
   <script src="js/game_manager.js"></script>
   <script src="js/application.js"></script>
 </body>

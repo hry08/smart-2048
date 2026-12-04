@@ -72,6 +72,7 @@ KeyboardInputManager.prototype.listen = function () {
   this.bindButtonPress(".retry-button", this.restart);
   this.bindButtonPress(".restart-button", this.restart);
   this.bindButtonPress(".keep-playing-button", this.keepPlaying);
+  this.bindLanguageToggle();
 
   // Respond to swipe events
   var touchStartClientX, touchStartClientY;
@@ -141,4 +142,17 @@ KeyboardInputManager.prototype.bindButtonPress = function (selector, fn) {
   var button = document.querySelector(selector);
   button.addEventListener("click", fn.bind(this));
   button.addEventListener(this.eventTouchend, fn.bind(this));
+};
+
+KeyboardInputManager.prototype.bindLanguageToggle = function () {
+  var self = this;
+  var toggle = document.querySelector(".language-toggle");
+
+  if (!toggle) return;
+
+  // Click only: a touchend listener would toggle the language twice on touch.
+  toggle.addEventListener("click", function (event) {
+    event.preventDefault();
+    self.emit("toggleLanguage");
+  });
 };

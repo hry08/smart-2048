@@ -21,6 +21,8 @@ window.fakeStorage = {
 function LocalStorageManager() {
   this.bestScoreKey     = "bestScore";
   this.gameStateKey     = "gameState";
+  this.difficultyKey    = "difficulty";
+  this.languageKey      = "language";
 
   var supported = this.localStorageSupported();
   this.storage = supported ? window.localStorage : window.fakeStorage;
@@ -36,6 +38,29 @@ LocalStorageManager.prototype.localStorageSupported = function () {
     return true;
   } catch (error) {
     return false;
+  }
+};
+
+// Language getters/setters
+LocalStorageManager.prototype.getLanguage = function () {
+  var language = this.storage.getItem(this.languageKey);
+
+  if (language === "zh" || language === "en") {
+    return language;
+  }
+
+  var browserLanguage = "";
+  if (window.navigator) {
+    browserLanguage = window.navigator.language ||
+                      window.navigator.userLanguage || "";
+  }
+
+  return browserLanguage.toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+};
+
+LocalStorageManager.prototype.setLanguage = function (language) {
+  if (language === "zh" || language === "en") {
+    this.storage.setItem(this.languageKey, language);
   }
 };
 
@@ -61,3 +86,7 @@ LocalStorageManager.prototype.setGameState = function (gameState) {
 LocalStorageManager.prototype.clearGameState = function () {
   this.storage.removeItem(this.gameStateKey);
 };
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = LocalStorageManager;
+}

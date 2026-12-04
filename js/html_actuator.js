@@ -1,8 +1,11 @@
-function HTMLActuator() {
+function HTMLActuator(i18n) {
   this.tileContainer    = document.querySelector(".tile-container");
   this.scoreContainer   = document.querySelector(".score-container");
+  this.scoreValue       = document.querySelector(".score-value");
   this.bestContainer    = document.querySelector(".best-container");
+  this.bestValue        = document.querySelector(".best-value");
   this.messageContainer = document.querySelector(".game-message");
+  this.i18n             = i18n;
 
   this.score = 0;
 }
@@ -104,12 +107,15 @@ HTMLActuator.prototype.positionClass = function (position) {
 };
 
 HTMLActuator.prototype.updateScore = function (score) {
-  this.clearContainer(this.scoreContainer);
-
   var difference = score - this.score;
   this.score = score;
 
-  this.scoreContainer.textContent = this.score;
+  this.scoreValue.textContent = this.score;
+
+  var additions = this.scoreContainer.getElementsByClassName("score-addition");
+  while (additions.length) {
+    this.scoreContainer.removeChild(additions[0]);
+  }
 
   if (difference > 0) {
     var addition = document.createElement("div");
@@ -121,12 +127,12 @@ HTMLActuator.prototype.updateScore = function (score) {
 };
 
 HTMLActuator.prototype.updateBestScore = function (bestScore) {
-  this.bestContainer.textContent = bestScore;
+  this.bestValue.textContent = bestScore;
 };
 
 HTMLActuator.prototype.message = function (won) {
   var type    = won ? "game-won" : "game-over";
-  var message = won ? "You win!" : "Game over!";
+  var message = won ? this.i18n.t("youWin") : this.i18n.t("gameOver");
 
   this.messageContainer.classList.add(type);
   this.messageContainer.getElementsByTagName("p")[0].textContent = message;

@@ -6,7 +6,6 @@
 $field-width: 500px;
 $grid-spacing: 15px;
 $grid-row-cells: 4;
-$tile-size: math.div($field-width - $grid-spacing * ($grid-row-cells + 1), $grid-row-cells);
 $tile-border-radius: 3px;
 
 $mobile-threshold: $field-width + 20px;
@@ -49,6 +48,16 @@ h1.title {
   float: left;
 }
 
+.title-smart {
+  display: block;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: $game-container-background;
+  margin-bottom: 3px;
+}
+
 @include keyframes(move-up) {
   0% {
     top: 25px;
@@ -82,18 +91,6 @@ h1.title {
   margin-top: 8px;
   text-align: center;
 
-  &:after {
-    position: absolute;
-    width: 100%;
-    top: 10px;
-    left: 0;
-    text-transform: uppercase;
-    font-size: 13px;
-    line-height: 13px;
-    text-align: center;
-    color: $tile-color;
-  }
-
   .score-addition {
     position: absolute;
     right: 30px;
@@ -108,12 +105,20 @@ h1.title {
   }
 }
 
-.score-container:after {
-  content: "Score";
+.score-label, .best-label {
+  position: absolute;
+  width: 100%;
+  top: 10px;
+  left: 0;
+  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 13px;
+  text-align: center;
+  color: $tile-color;
 }
 
-.best-container:after {
-  content: "Best";
+.score-value, .best-value {
+  display: block;
 }
 
 p {
@@ -170,9 +175,11 @@ hr {
 }
 
 // Game field mixin used to render CSS at different width
-@mixin game-field {
+@mixin game-field($field-width, $grid-spacing, $grid-row-cells, $margin-top) {
+  $tile-size: math.div($field-width - $grid-spacing * ($grid-row-cells + 1), $grid-row-cells);
+
   .game-container {
-    margin-top: $game-container-margin-top;
+    margin-top: $margin-top;
     position: relative;
     padding: $grid-spacing;
 
@@ -311,7 +318,7 @@ hr {
 }
 
 // End of game-field mixin
-@include game-field;
+@include game-field($field-width, $grid-spacing, $grid-row-cells, $game-container-margin-top);
 
 .tile {
   position: absolute; // Makes transforms relative to the top-left corner
@@ -470,18 +477,37 @@ hr {
   float: right;
 }
 
+.settings {
+  @include clearfix;
+  margin-top: 12px;
+}
+
+.language-toggle {
+  @include button;
+  float: right;
+  height: 30px;
+  line-height: 30px;
+  padding: 0 14px;
+  border: 0;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus {
+  outline: 2px solid $tile-gold-color;
+  outline-offset: 2px;
+}
+
 .game-explanation {
   margin-top: 50px;
 }
 
 @include smaller($mobile-threshold) {
   // Redefine variables for smaller screens
-  $field-width: 280px;
-  $grid-spacing: 10px;
-  $grid-row-cells: 4;
-  $tile-size: math.div($field-width - $grid-spacing * ($grid-row-cells + 1), $grid-row-cells);
-  $tile-border-radius: 3px;
-  $game-container-margin-top: 17px;
+  $mobile-field-width: 280px;
+  $mobile-grid-spacing: 10px;
 
   html, body {
     font-size: 15px;
@@ -497,8 +523,14 @@ hr {
     margin-top: 15px;
   }
 
+  .title-smart {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+
   .container {
-    width: $field-width;
+    width: $mobile-field-width;
     margin: 0 auto;
   }
 
@@ -528,8 +560,19 @@ hr {
     margin-top: 2px;
   }
 
+  .settings {
+    margin-top: 8px;
+  }
+
+  .language-toggle {
+    height: 28px;
+    line-height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
   // Render the game field at the right width
-  @include game-field;
+  @include game-field($mobile-field-width, $mobile-grid-spacing, 4, 17px);
 
   // Rest of the font-size adjustments in the tile class
   .tile .tile-inner {
