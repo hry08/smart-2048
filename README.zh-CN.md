@@ -4,7 +4,9 @@
 
 基于 [2048](https://github.com/gabrielecirulli/2048) 的中英双语版本，新增简单、普通、困难三档难度。
 
-## 运行
+在这里游玩：https://hry08.github.io/smart-2048
+
+## 本地运行
 
 用任意静态服务器打开项目目录：
 
@@ -34,15 +36,15 @@
 测试和编译 CSS 需要 Node.js 20 或更新版本。
 
     npm install
-    npm test
+    npm verify
     npm run build:css
 
 游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。
 
 ## 致谢
 
-Smart 2048 基于 [Gabriele Cirulli](https://github.com/gabrielecirulli) 的 [2048](https://github.com/gabrielecirulli/2048)，遵循 [MIT 协议](LICENSE.txt)。原版的设计和核心规则归原作者及贡献者所有。
+Smart 2048 基于 [Gabriele Cirulli](https://github.com/gabrielecirulli) 的 [2048](https://github.com/gabrielecirulli/2048)，遵循 MIT 协议。原版的设计和核心规则归原作者及贡献者所有。
 
 ## 协议
 
-MIT，见 [LICENSE.txt](LICENSE.txt)。
+[MIT](LICENSE.txt)

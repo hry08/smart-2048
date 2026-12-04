@@ -4,7 +4,9 @@
 
 A fork of [2048](https://github.com/gabrielecirulli/2048) with a Chinese/English interface and three spawn difficulties.
 
-## Play
+Play it here：https://hry08.github.io/smart-2048
+
+## Run locally
 
 Serve the folder with any static server, then open the page:
 
@@ -34,15 +36,15 @@ Changing difficulty starts a new game. Best scores are stored per difficulty, an
 Node.js 20 or newer is required for the tests and the CSS build.
 
     npm install
-    npm test
+    npm verify
     npm run build:css
 
 The game itself has no runtime dependencies. `style/main.css` is generated from `style/main.scss`; edit the SCSS and rebuild rather than editing the CSS by hand.
 
 ## Credits
 
-Smart 2048 is a fork of [2048](https://github.com/gabrielecirulli/2048) by [Gabriele Cirulli](https://github.com/gabrielecirulli), released under the [MIT license](LICENSE.txt). The original game and its contributors deserve the credit for the design and core rules.
+Smart 2048 is a fork of [2048](https://github.com/gabrielecirulli/2048) by [Gabriele Cirulli](https://github.com/gabrielecirulli), released under the MIT License.. The original game and its contributors deserve the credit for the design and core rules.
 
 ## License
 
-MIT. See [LICENSE.txt](LICENSE.txt).
+[MIT](LICENSE.txt).
