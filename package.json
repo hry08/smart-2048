@@ -1,0 +1,17 @@
+{
+  "name": "smart-2048",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2048 with a bilingual interface and difficulty-aware tile spawning",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "build:css": "sass --no-source-map --silence-deprecation=global-builtin,import,color-functions style/main.scss style/main.css"
+  },
+  "devDependencies": {
+    "sass": "1.108.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
