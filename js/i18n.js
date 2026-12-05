@@ -27,7 +27,9 @@ I18n.TRANSLATIONS = {
     gameOver: "游戏结束",
     youWin: "达成 2048！",
     keepGoing: "继续游戏",
-    tryAgain: "再试一次"
+    tryAgain: "再试一次",
+    repo: '<a href="https://github.com/hry08/smart-2048"' +
+      'target="_blank">Github 项目地址</a>'
   },
   en: {
     pageTitle: "Smart 2048",
@@ -55,7 +57,9 @@ I18n.TRANSLATIONS = {
     gameOver: "Game over",
     youWin: "You win!",
     keepGoing: "Keep going",
-    tryAgain: "Try again"
+    tryAgain: "Try again",
+    repo: '<a href="https://github.com/hry08/smart-2048"' +
+      'target="_blank">Github repo</a>'
   }
 };
 
