@@ -14,7 +14,7 @@
  - 如需监听模式，运行 `npx sass --watch style/main.scss:style/main.css`。
  - 提交前运行 `npm verify`。
  - `Rakefile` 中包含一些开发时有用的任务，需要时可以添加有用的任务。
- - 编辑 JavaScript 时请使用 2 空格缩进。仓库中有 `.jshintrc` 文件，安装并运行 `jshint`（已包含在 `npm verify` 中）可帮助你的代码符合规范。
+ - 编辑 JavaScript 时请使用 2 空格缩进。代码检查由 ESLint 负责（配置见 `eslint.config.js`），运行 `npm run lint` 可检查代码（已包含在 `npm verify` 中），`npm run lint -- --fix` 可自动修复大部分问题。
  - 提交 Pull Request 前请充分测试你的修改。
 
 ### 受欢迎的改动

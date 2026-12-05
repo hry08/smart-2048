@@ -13,7 +13,7 @@ Please follow the house rules to have a bigger chance of your contribution being
  - For a watch loop, run `npx sass --watch style/main.scss:style/main.css`.
  - Run `npm verify` before submitting.
  - `Rakefile` contains some tasks that help during development. Feel free to add useful tasks if needed.
- - Please use 2-space indentation when editing the JavaScript. A `.jshintrc` file is present, which will help your code to follow the guidelines if you install and run `jshint` (included in `npm verify`).
+ - Please use 2-space indentation when editing the JavaScript. Linting is handled by ESLint (configured in `eslint.config.js`); run `npm run lint` to check your code (also run by `npm verify`) and `npm run lint -- --fix` to apply its automatic fixes.
  - Please test your modification thoroughly before submitting your Pull Request.
 
 ### Changes that are welcome

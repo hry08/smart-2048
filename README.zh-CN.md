@@ -33,10 +33,11 @@
 
 ## 开发
 
-测试和编译 CSS 需要 Node.js 20 或更新版本。
+代码检查和测试、编译 CSS 需要 Node.js 20.19 或更新版本。
 
     npm install
-    npm verify
+    npm run lint
+    npm run verify
     npm run build:css
 
 游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。

@@ -33,10 +33,11 @@ Changing difficulty starts a new game. Best scores are stored per difficulty, an
 
 ## Development
 
-Node.js 20 or newer is required for the tests and the CSS build.
+Node.js 20.19 or newer is required for linting, the tests and the CSS build.
 
     npm install
-    npm verify
+    npm run lint
+    npm run verify
     npm run build:css
 
 The game itself has no runtime dependencies. `style/main.css` is generated from `style/main.scss`; edit the SCSS and rebuild rather than editing the CSS by hand.
