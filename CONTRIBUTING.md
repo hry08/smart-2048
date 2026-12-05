@@ -9,11 +9,11 @@ Please follow the house rules to have a bigger chance of your contribution being
 
 ### How to make changes
  - If you want to modify the CSS, please edit the SCSS files present in `style/`: `main.scss` and others. Don't edit the `main.css`, because it's supposed to be generated.
- - Install the dev dependencies with `npm install`, then run `npm run build:css` to regenerate `style/main.css`.
+ - Install the dev dependencies with `npm install` (Node.js 20.19 or newer is required), then run `npm run build:css` to regenerate `style/main.css`.
  - For a watch loop, run `npx sass --watch style/main.scss:style/main.css`.
- - Run `npm verify` before submitting.
+ - Run `npm run verify` before submitting.
  - `Rakefile` contains some tasks that help during development. Feel free to add useful tasks if needed.
- - Please use 2-space indentation when editing the JavaScript. Linting is handled by ESLint (configured in `eslint.config.js`); run `npm run lint` to check your code (also run by `npm verify`) and `npm run lint -- --fix` to apply its automatic fixes.
+ - Please use 2-space indentation when editing the JavaScript. Linting is handled by ESLint (configured in `eslint.config.js`); run `npm run lint` to check your code and `npm run lint -- --fix` to apply its automatic fixes.
  - Please test your modification thoroughly before submitting your Pull Request.
 
 ### Changes that are welcome

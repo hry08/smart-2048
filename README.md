@@ -6,15 +6,6 @@ A fork of [2048](https://github.com/gabrielecirulli/2048) with a Chinese/English
 
 **Play it here**：https://hry08.github.io/smart-2048
 
-## Run locally
-
-Serve the folder with any static server, then open the page:
-
-    python -m http.server 8000
-    # http://localhost:8000
-
-Opening `index.html` directly works in most browsers, but a local server is recommended so localStorage behaves consistently.
-
 ## Features
 
 - Easy, Normal and Hard modes. Normal is the default and the original random spawn.
@@ -31,6 +22,15 @@ Easy and Hard try every empty cell with both 2 and 4, score the resulting board,
 
 Changing difficulty starts a new game. Best scores are stored per difficulty, and the old single high score is read as the Normal high score.
 
+## Run locally
+
+Serve the folder with any static server, then open the page:
+
+    python -m http.server 8000
+    # http://localhost:8000
+
+Opening `index.html` directly works in most browsers, but a local server is recommended so localStorage behaves consistently.
+
 ## Development
 
 Node.js 20.19 or newer is required for linting, the tests and the CSS build.
@@ -40,11 +40,11 @@ Node.js 20.19 or newer is required for linting, the tests and the CSS build.
     npm run verify
     npm run build:css
 
-The game itself has no runtime dependencies. `style/main.css` is generated from `style/main.scss`; edit the SCSS and rebuild rather than editing the CSS by hand.
+The game itself has no runtime dependencies. `style/main.css` is generated from `style/main.scss`; edit the SCSS and rebuild rather than editing the CSS by hand. See [CONTRIBUTING](CONTRIBUTING.md) for more information.
 
 ## Credits
 
-Smart 2048 is a fork of [2048](https://github.com/gabrielecirulli/2048) by [Gabriele Cirulli](https://github.com/gabrielecirulli), released under the MIT License.. The original game and its contributors deserve the credit for the design and core rules.
+Smart 2048 is a fork of [2048 by Gabriele Cirulli](https://github.com/gabrielecirulli/2048), released under the MIT License. The original game and its contributors deserve the credit for the design and core rules.
 
 ## License
 

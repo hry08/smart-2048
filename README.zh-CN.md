@@ -6,15 +6,6 @@
 
 **游戏链接**：https://hry08.github.io/smart-2048
 
-## 本地运行
-
-用任意静态服务器打开项目目录：
-
-    python -m http.server 8000
-    # http://localhost:8000
-
-也可以直接打开 `index.html`，但建议用本地服务器，避免不同浏览器对 localStorage 的限制。
-
 ## 功能
 
 - 简单、普通、困难三档难度。普通是默认难度，也是原版随机生成。
@@ -31,6 +22,15 @@
 
 切换难度会开新局。最高分按难度分别保存；旧版的单个最高分会作为普通难度的最高分读取。
 
+## 本地运行
+
+用任意静态服务器打开项目目录：
+
+    python -m http.server 8000
+    # http://localhost:8000
+
+也可以直接打开 `index.html`，但建议用本地服务器，避免不同浏览器对 localStorage 的限制。
+
 ## 开发
 
 代码检查和测试、编译 CSS 需要 Node.js 20.19 或更新版本。
@@ -40,11 +40,11 @@
     npm run verify
     npm run build:css
 
-游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。
+游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。其余详见[贡献指南](CONTRIBUTING_zh.md)。
 
 ## 致谢
 
-Smart 2048 基于 [Gabriele Cirulli](https://github.com/gabrielecirulli) 的 [2048](https://github.com/gabrielecirulli/2048)，遵循 MIT 协议。原版的设计和核心规则归原作者及贡献者所有。
+Smart 2048 基于 [Gabriele Cirulli 的 2048](https://github.com/gabrielecirulli/2048)，遵循 MIT 协议。原版的设计和核心规则归原作者及贡献者所有。
 
 ## 协议
 
