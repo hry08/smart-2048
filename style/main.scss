@@ -551,6 +551,55 @@ button:focus {
   margin-top: 50px;
 }
 
+.sponsor {
+  margin-top: 10px;
+}
+
+// The sponsor link is Chinese-only; I18n.apply() sets <html lang>.
+html:not([lang^="zh"]) .sponsor {
+  display: none;
+}
+
+.sponsor-dialog {
+  max-width: 90vw;
+  padding: 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #faf8ef;
+  color: $text-color;
+  text-align: center;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, .5);
+  }
+
+  // Keep the dialog hidden where <dialog> itself is not supported.
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: block;
+  }
+}
+
+.sponsor-dialog-image {
+  display: block;
+  width: 320px;
+  max-width: 80vw;
+  height: auto;
+}
+
+.sponsor-dialog-close {
+  @include button;
+  margin-top: 14px;
+  border: 0;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
 @include smaller($mobile-threshold) {
   // Redefine variables for smaller screens
   $mobile-field-width: 280px;

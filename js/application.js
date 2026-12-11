@@ -5,6 +5,8 @@ window.requestAnimationFrame(function () {
 
   i18n.apply();
 
+  new SponsorDialog();
+
   new GameManager(4, KeyboardInputManager, HTMLActuator,
                   storageManager, i18n);
 });

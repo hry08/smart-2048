@@ -733,6 +733,57 @@ button:focus {
   margin-top: 50px;
 }
 
+.sponsor {
+  margin-top: 10px;
+}
+
+html:not([lang^=zh]) .sponsor {
+  display: none;
+}
+
+.sponsor-dialog {
+  max-width: 90vw;
+  padding: 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #faf8ef;
+  color: #776E65;
+  text-align: center;
+}
+.sponsor-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+.sponsor-dialog:not([open]) {
+  display: none;
+}
+.sponsor-dialog[open] {
+  display: block;
+}
+
+.sponsor-dialog-image {
+  display: block;
+  width: 320px;
+  max-width: 80vw;
+  height: auto;
+}
+
+.sponsor-dialog-close {
+  display: inline-block;
+  background: rgb(55.9966317815%, 47.7444965716%, 40.081799591%);
+  border-radius: 3px;
+  padding: 0 20px;
+  text-decoration: none;
+  color: #f9f6f2;
+  height: 40px;
+  line-height: 42px;
+  margin-top: 14px;
+  border: 0;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
 @media screen and (max-width: 520px) {
   html, body {
     font-size: 15px;

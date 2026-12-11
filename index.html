@@ -100,7 +100,18 @@
     <p class="repo" data-i18n-html="repo">
       <a href="https://github.com/hry08/smart-2048" target="_blank">Github repo</a>
     </p>
+    <p class="sponsor" lang="zh-CN">
+      <a class="sponsor-link" href="img/sponsor-wechat.jpg"
+         target="_blank" rel="noopener" aria-haspopup="dialog">请杯咖啡</a>
+    </p>
   </div>
+
+  <dialog class="sponsor-dialog" id="sponsor-dialog"
+          aria-label="微信赞赏码">
+    <img class="sponsor-dialog-image" src="img/sponsor-wechat.jpg"
+         alt="微信赞赏码">
+    <button type="button" class="sponsor-dialog-close">关闭</button>
+  </dialog>
 
   <script src="js/bind_polyfill.js"></script>
   <script src="js/classlist_polyfill.js"></script>
@@ -113,6 +124,7 @@
   <script src="js/keyboard_input_manager.js"></script>
   <script src="js/html_actuator.js"></script>
   <script src="js/game_manager.js"></script>
+  <script src="js/sponsor_dialog.js"></script>
   <script src="js/application.js"></script>
 </body>
 </html>
