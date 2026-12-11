@@ -42,6 +42,11 @@ Node.js 20.19 or newer is required for linting, the tests and the CSS build.
 
 The game itself has no runtime dependencies. `style/main.css` is generated from `style/main.scss`; edit the SCSS and rebuild rather than editing the CSS by hand. See [CONTRIBUTING](CONTRIBUTING.md) for more information.
 
+## Buy me a coffee!
+
+### Sponsor via Wechat
+![wechat-sponsor](img/sponsor-wechat.jpg)
+
 ## Credits
 
 Smart 2048 is a fork of [2048 by Gabriele Cirulli](https://github.com/gabrielecirulli/2048), released under the MIT License. The original game and its contributors deserve the credit for the design and core rules.

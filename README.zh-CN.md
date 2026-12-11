@@ -42,6 +42,11 @@
 
 游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。其余详见[贡献指南](CONTRIBUTING_zh.md)。
 
+## 请杯咖啡
+
+### 微信赞赏码
+![wechat-sponsor](img/sponsor-wechat.jpg)
+
 ## 致谢
 
 Smart 2048 基于 [Gabriele Cirulli 的 2048](https://github.com/gabrielecirulli/2048)，遵循 MIT 协议。原版的设计和核心规则归原作者及贡献者所有。
