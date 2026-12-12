@@ -8,6 +8,8 @@ Please follow the house rules to have a bigger chance of your contribution being
 ## House rules
 
 ### How to make changes
+ 
+ - To make changes, create a new branch based on `master` (do not create one from `gh-pages` unless strictly necessary) and make them there, then create a Pull Request to `master`.
  - If you want to modify the CSS, please edit the SCSS files present in `style/`: `main.scss` and others. Don't edit the `main.css`, because it's supposed to be generated.
  - Install the dev dependencies with `npm install` (Node.js 20.19 or newer is required), then run `npm run build:css` to regenerate `style/main.css`.
  - For a watch loop, run `npx sass --watch style/main.scss:style/main.css`.
