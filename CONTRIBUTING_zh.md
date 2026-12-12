@@ -9,6 +9,7 @@
 ## 内部规则
 
 ### 如何做出修改
+ - 如需修改代码，请基于 `master` 分支新建分支（除非确有必要，否则不要从 `gh-pages` 分支新建），在新分支内完成修改，之后向 `master` 分支提交 Pull equest 。
  - 如需修改 CSS，请编辑 `style/` 下的 SCSS 文件：`main.scss` 及其他文件。不要编辑 `main.css`，它是自动生成的。
  - 用 `npm install` 安装开发依赖（需要 Node.js 20.19 或更新版本），然后运行 `npm run build:css` 重新生成 `style/main.css`。
  - 如需监听模式，运行 `npx sass --watch style/main.scss:style/main.css`。
