@@ -1,56 +1,56 @@
 # Smart 2048
 
-[简体中文](README.zh-CN.md)
+[English](README.en.md)
 
-A fork of [2048](https://github.com/gabrielecirulli/2048) with a Chinese/English interface and three spawn difficulties.
+基于 [2048](https://github.com/gabrielecirulli/2048) 的中英双语版本，新增简单、普通、困难三档难度。
 
-**Play it here**：https://hry08.github.io/smart-2048
+**游戏链接**：https://hry08.github.io/smart-2048
 
-## Features
+## 功能
 
-- Easy, Normal and Hard modes. Normal is the default and the original random spawn.
-- Easy and Hard look at the board before choosing where a 2 or 4 appears.
-- Chinese and English UI. The first visit follows the browser language; the toggle is remembered after that.
-- Best score kept separately for each difficulty.
-- Original keyboard, WASD/Vim and swipe controls.
+- 简单、普通、困难三档难度。普通是默认难度，也是原版随机生成。
+- 简单和困难会先看局面，再决定 2 或 4 放在哪里。
+- 中文/英文界面。首次打开时按浏览器语言显示，之后记住选择。
+- 每个难度分别记录最高分。
+- 保留方向键、WASD/Vim 键和滑动操作。
 
-## Difficulty
+## 难度说明
 
-Normal spawns a 2 with 90% probability and a 4 otherwise, in a uniformly random empty cell. This is the original behavior.
+普通模式：在随机空格生成 2（90%）或 4（10%），与原版一致。
 
-Easy and Hard try every empty cell with both 2 and 4, score the resulting board, then pick the best or worst placement. The score considers immediate merges, how close neighboring tiles are, clustering, free space, and the number of moves left. Only 2 and 4 are ever spawned. The two starting tiles always use the normal random spawn.
+简单和困难：在每个空格分别试放 2 和 4，对结果评分，然后选最高分或最低分。评分会考虑即时合并、相邻数字的接近程度、方块聚集程度、可用空间和剩余可移动方向。任何模式都只生成 2 和 4。开局的两个方块仍用普通随机生成。
 
-Changing difficulty starts a new game. Best scores are stored per difficulty, and the old single high score is read as the Normal high score.
+切换难度会开新局。最高分按难度分别保存；旧版的单个最高分会作为普通难度的最高分读取。
 
-## Run locally
+## 本地运行
 
-Serve the folder with any static server, then open the page:
+用任意静态服务器打开项目目录：
 
     python -m http.server 8000
     # http://localhost:8000
 
-Opening `index.html` directly works in most browsers, but a local server is recommended so localStorage behaves consistently.
+也可以直接打开 `index.html`，但建议用本地服务器，避免不同浏览器对 localStorage 的限制。
 
-## Development
+## 开发
 
-Node.js 20.19 or newer is required for linting, the tests and the CSS build.
+代码检查和测试、编译 CSS 需要 Node.js 20.19 或更新版本。
 
     npm install
     npm run lint
     npm run verify
     npm run build:css
 
-The game itself has no runtime dependencies. `style/main.css` is generated from `style/main.scss`; edit the SCSS and rebuild rather than editing the CSS by hand. See [CONTRIBUTING](CONTRIBUTING.md) for more information.
+游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。其余详见[贡献指南](CONTRIBUTING_zh.md)。
 
-## Buy me a coffee!
+## 请杯咖啡
 
-### Sponsor via Wechat
+### 微信赞赏码
 ![wechat-sponsor](img/sponsor-wechat.jpg)
 
-## Credits
+## 致谢
 
-Smart 2048 is a fork of [2048 by Gabriele Cirulli](https://github.com/gabrielecirulli/2048), released under the MIT License. The original game and its contributors deserve the credit for the design and core rules.
+Smart 2048 基于 [Gabriele Cirulli 的 2048](https://github.com/gabrielecirulli/2048)，遵循 MIT 协议。原版的设计和核心规则归原作者及贡献者所有。
 
-## License
+## 协议
 
-[MIT](LICENSE.txt).
+[MIT](LICENSE.txt)
