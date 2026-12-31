@@ -1,25 +1,25 @@
-# Contributing
-English | [简体中文](CONTRIBUTING_zh.md)
+# 贡献指南
 
-Changes and improvements are more than welcome! Feel free to fork and open a pull request.
+[English](CONTRIBUTING.en.md) | 简体中文
 
-Please follow the house rules to have a bigger chance of your contribution being merged.
+欢迎任何改动和改进！可以自由 fork 并提交 Pull Request。
 
-## House rules
+请遵循以下内部规则，这样你的贡献更容易被合并。
 
-### How to make changes
- 
- - To make changes, create a new branch based on `master` (do not create one from `gh-pages` unless strictly necessary) and make them there, then create a Pull Request to `master`.
- - If you want to modify the CSS, please edit the SCSS files present in `style/`: `main.scss` and others. Don't edit the `main.css`, because it's supposed to be generated.
- - Install the dev dependencies with `npm install` (Node.js 20.19 or newer is required), then run `npm run build:css` to regenerate `style/main.css`.
- - For a watch loop, run `npx sass --watch style/main.scss:style/main.css`.
- - Run `npm run verify` before submitting.
- - `Rakefile` contains some tasks that help during development. Feel free to add useful tasks if needed.
- - Please use 2-space indentation when editing the JavaScript. Linting is handled by ESLint (configured in `eslint.config.js`); run `npm run lint` to check your code and `npm run lint -- --fix` to apply its automatic fixes.
- - Please test your modification thoroughly before submitting your Pull Request.
+## 内部规则
 
-### Changes that are welcome
- - Bug fixes
- - Compatibility improvements
- - "Under the hood" enhancements
- - Small changes that don't have an impact on the core gameplay
+### 如何做出修改
+ - 如需修改代码，请基于 `master` 分支新建分支（除非确有必要，否则不要从 `gh-pages` 分支新建），在新分支内完成修改，之后向 `master` 分支提交 Pull equest 。
+ - 如需修改 CSS，请编辑 `style/` 下的 SCSS 文件：`main.scss` 及其他文件。不要编辑 `main.css`，它是自动生成的。
+ - 用 `npm install` 安装开发依赖（需要 Node.js 20.19 或更新版本），然后运行 `npm run build:css` 重新生成 `style/main.css`。
+ - 如需监听模式，运行 `npx sass --watch style/main.scss:style/main.css`。
+ - 提交前运行 `npm run verify`。
+ - `Rakefile` 中包含一些开发时有用的任务，需要时可以添加有用的任务。
+ - 编辑 JavaScript 时请使用 2 空格缩进。代码检查由 ESLint 负责（配置见 `eslint.config.js`），运行 `npm run lint` 可检查代码，`npm run lint -- --fix` 可自动修复大部分问题。
+ - 提交 Pull Request 前请充分测试你的修改。
+
+### 受欢迎的改动
+ - Bug 修复
+ - 兼容性改进
+ - “底层”优化
+ - 不影响核心玩法的小改动
