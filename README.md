@@ -40,7 +40,7 @@
     npm run verify
     npm run build:css
 
-游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。其余详见[贡献指南](CONTRIBUTING_zh.md)。
+游戏本身没有运行时依赖。`style/main.css` 由 `style/main.scss` 生成，改样式请改 SCSS 后重新编译，不要直接改 CSS。其余详见[贡献指南](CONTRIBUTING.md)。
 
 ## 请杯咖啡
 
